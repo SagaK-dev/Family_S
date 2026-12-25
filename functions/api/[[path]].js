@@ -33,16 +33,16 @@ export async function onRequest(context) {
 
     if (request.method !== 'GET') assertSameOrigin(request);
 
-    if (parts[0] === 'health' && request.method === 'GET') return handleHealth(env.FAMILY_DB);
-    if (parts[0] === 'auth') return handleAuth(request, env, parts.slice(1));
+    if (parts[0] === 'health' && request.method === 'GET') return await handleHealth(env.FAMILY_DB);
+    if (parts[0] === 'auth') return await handleAuth(request, env, parts.slice(1));
 
     const user = await requireUser(request, env.FAMILY_DB);
 
-    if (parts[0] === 'messages') return handleMessages(request, env.FAMILY_DB, user, parts.slice(1), url);
-    if (parts[0] === 'reactions') return handleReactions(request, env.FAMILY_DB, user);
-    if (parts[0] === 'read') return handleRead(request, env.FAMILY_DB, user);
-    if (parts[0] === 'members') return handleMembers(request, env.FAMILY_DB, user, parts.slice(1));
-    if (parts[0] === 'invites') return handleInvites(request, env.FAMILY_DB, user, parts.slice(1));
+    if (parts[0] === 'messages') return await handleMessages(request, env.FAMILY_DB, user, parts.slice(1), url);
+    if (parts[0] === 'reactions') return await handleReactions(request, env.FAMILY_DB, user);
+    if (parts[0] === 'read') return await handleRead(request, env.FAMILY_DB, user);
+    if (parts[0] === 'members') return await handleMembers(request, env.FAMILY_DB, user, parts.slice(1));
+    if (parts[0] === 'invites') return await handleInvites(request, env.FAMILY_DB, user, parts.slice(1));
 
     return json({ error: 'Not found.' }, 404);
   } catch (error) {
